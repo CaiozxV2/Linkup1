@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>LinkUp Chat</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#e5ddd5;
+margin:0;
+}
+
+header{
+background:#0b5ed7;
+color:white;
+padding:15px;
+font-size:20px;
+}
+
+#login{
+text-align:center;
+margin-top:100px;
+}
+
+#chatApp{
+display:none;
+}
+
+#chat{
+height:400px;
+overflow-y:auto;
+background:white;
+padding:10px;
+}
+
+.message{
+background:#dcf8c6;
+padding:8px;
+margin:5px;
+border-radius:6px;
+max-width:60%;
+}
+
+#inputArea{
+display:flex;
+padding:10px;
+background:#f0f0f0;
+}
+
+#messageInput{
+flex:1;
+padding:10px;
+}
+
+button{
+padding:10px;
+background:#0b5ed7;
+color:white;
+border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>LinkUp</header>
+
+<div id="login">
+
+<h2>Login</h2>
+
+<input id="username" placeholder="Your name">
+<br><br>
+
+<button onclick="login()">Enter</button>
+
+</div>
+
+<div id="chatApp">
+
+<h3 id="welcome"></h3>
+
+<div id="chat"></div>
+
+<div id="inputArea">
+
+<input id="messageInput" placeholder="Type a message">
+
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+</div>
+
+<script>
+
+let user="";
+
+function login(){
+
+user=document.getElementById("username").value;
+
+if(user===""){
+alert("Type a name");
+return;
+}
+
+document.getElementById("login").style.display="none";
+document.getElementById("chatApp").style.display="block";
+
+document.getElementById("welcome").innerText="Hello "+user;
+
+}
+
+function sendMessage(){
+
+let text=document.getElementById("messageInput").value;
+
+if(text==="") return;
+
+let chat=document.getElementById("chat");
+
+let msg=document.createElement("div");
+
+msg.className="message";
+
+msg.innerText=user+": "+text;
+
+chat.appendChild(msg);
+
+document.getElementById("messageInput").value="";
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>
